@@ -1,25 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/addons/p5.sound.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
-
-  </head>
-  <body>
-    
-    <script src="setting.js"></script>
-    <script src="insertionsort.js"></script>
-    <script src="selectionsort.js"></script>
-    <script src="bubblesort.js"></script>
-    <script src="mergesort.js"></script>
-    <script src="quicksort.js"></script>
-    <script src="cocktailshaker.js"></script>
-    <script src="Gnomesort.js"></script>
-    <script src="Radixsort.js"></script>
-    <script src="Heapsort.js"></script>
-    <script src="Bogosort.js"></script>
-    <script src="sketch.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="An interactive visualizer for exploring sorting algorithms.">
+  <title>Sorting Algorithm Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<h1>Sorting Algorithm Visualizer</h1>
+<div class="controls">
+  <label>Algorithm <select id="algo"></select><button id="q" title="About this algorithm" aria-expanded="false">?</button></label>
+  <label>Shape <select id="shape"><option value="bars">Bars</option><option value="circle">Circles</option><option value="square">Squares</option><option value="diamond">Diamonds</option><option value="triangle">Triangles</option><option value="star">Stars</option><option value="hexagon">Hexagons</option></select></label>
+  <label>Colors <select id="scheme"><option value="classic">Classic</option><option value="rainbow">Rainbow</option><option value="viridis">Viridis</option><option value="plasma">Plasma</option><option value="ocean">Ocean</option><option value="fire">Fire</option><option value="sunset">Sunset</option><option value="pastel">Pastel</option><option value="gray">Grayscale</option></select></label>
+  <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="midnight">Midnight</option><option value="nord">Nord</option><option value="dracula">Dracula</option><option value="solarized">Solarized</option><option value="forest">Forest</option><option value="terminal">Terminal</option><option value="peach">Peach</option></select></label>
+  <label>Sound <select id="wave"><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option><option value="off">Off</option></select></label>
+  <label>Volume <input type="range" id="vol" min="0" max="100" value="40"></label><button id="mute" title="Mute">🔊</button>
+  <label>Count <input type="range" id="size" min="4" max="5000" value="80"><b id="sizeVal" style="min-width:4ch;color:var(--text);font-variant-numeric:tabular-nums">80</b></label>
+  <label>Speed <input type="range" id="speed" min="1" max="100" value="40"></label>
+  <button id="shuffle">Shuffle</button>
+  <button id="pause" disabled>Pause</button>
+  <button id="go" class="primary">Start</button>
+</div>
+<div class="info" id="info" hidden></div>
+<div class="stage"><canvas id="c"></canvas></div>
+<div class="stats">
+  <span>Comparisons: <b id="nCmp">0</b></span>
+  <span>Writes: <b id="nWr">0</b></span>
+  <span id="note"></span>
+  <span class="legend" id="legend"></span>
+</div>
+  <script src="script.js" defer></script>
+</body>
 </html>
